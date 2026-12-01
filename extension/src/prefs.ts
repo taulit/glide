@@ -172,12 +172,12 @@ export default class GlidePrefs extends ExtensionPreferences {
     const browsers = new Adw.PreferencesGroup({
       title: 'Browsers',
       description:
-        'Browsers know whether you are over a link, a text field or a canvas like Figma, so Glide lets them scroll themselves. On Linux that is switched off by default:',
+        'Glide autoscrolls in browsers too; canvas web apps like Figma keep their own middle drag. To use the browser’s own autoscroll instead, set the browser rule to App handles it and switch it on:',
     });
     browsers.add(
       new Adw.ActionRow({
         title: 'Firefox',
-        subtitle: 'about:config → general.autoScroll = true (the installer does this)',
+        subtitle: 'about:config → general.autoScroll = true (install.sh --browsers does this)',
       }),
     );
     browsers.add(

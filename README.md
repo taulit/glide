@@ -10,7 +10,7 @@ Middle-click autoscroll for GNOME, like on Windows: press the middle mouse butto
 | :---: | :---: | :---: | :---: |
 | ![The indicator pulled down over an article in Firefox](docs/screenshots/scroll.png) | ![The indicator with its accent ring over code in Text Editor](docs/screenshots/click-to-scroll.png) | ![The indicator pulled to the right over a wide table](docs/screenshots/diagonal.png) | ![The Apps page of the settings](docs/screenshots/prefs-apps.png) |
 
-The browser scenes show Glide's indicator as it looks with the browser rule set to Smart. By default Glide hands browsers their own autoscroll (see [Browsers](#browsers)).
+Browsers get Glide's indicator too; canvas web apps like Figma keep their own middle drag (see [Browsers](#browsers)).
 
 ## Why
 
@@ -35,9 +35,9 @@ The first rule that matches the window under the pointer wins. Rules match the a
 
 | Apps                                                                                         | Mode            | Why                                                                                                       |
 | -------------------------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------- |
-| Canvas web apps in a browser, by window title (Figma, FigJam, Excalidraw, tldraw, Miro, Penpot, draw.io, Google Maps, Photopea, Canva, …) | App handles it | Middle drag pans the canvas; this holds even when the browser rule is Smart |
-| Firefox and forks (LibreWolf, Zen, Floorp, Waterfox, Tor Browser, Mullvad Browser)           | App handles it  | The browser knows whether you are over a link, a text field or a canvas like Figma or Google Maps          |
-| Chrome, Chromium, Brave, Vivaldi, Edge, Opera, Thorium, Helium                               | App handles it  | Same as Firefox, with `--enable-blink-features=MiddleClickAutoscroll`                                     |
+| Canvas web apps in a browser, by window title (Figma, FigJam, Excalidraw, tldraw, Miro, Penpot, draw.io, Google Maps, Photopea, Canva, …) | App handles it | Middle drag pans the canvas; this rule comes before the browser rules |
+| Firefox and forks (LibreWolf, Zen, Floorp, Waterfox, Tor Browser, Mullvad Browser)           | Smart           | A click still opens links in a new tab and closes tabs; Linux browsers ship their own autoscroll switched off |
+| Chrome, Chromium, Brave, Vivaldi, Edge, Opera, Thorium, Helium                               | Smart           | Same as Firefox                                                                                           |
 | LibreOffice                                                                                  | App handles it  | Has its own autoscroll                                                                                    |
 | Windows apps in Wine or Proton (`*.exe`)                                                     | App handles it  | They bring their own Windows behaviour                                                                    |
 | Evince, Papers, Okular, Zathura                                                              | App handles it  | Middle drag pans the page                                                                                 |
@@ -60,8 +60,7 @@ Requirements: GNOME Shell 49, 50 or 51 on Wayland, Rust (cargo), Node 24 or newe
 
 ```sh
 git clone https://github.com/taulit/glide && cd glide
-./install.sh            # daemon + extension
-./install.sh --browsers # also switches on the browsers' own autoscroll
+./install.sh   # daemon + extension
 ```
 
 The installer builds the daemon and the extension, installs the daemon as the systemd user service `glided`, copies the extension and enables it. It checks the permissions first and prints what is missing. Usually that is:
@@ -75,12 +74,14 @@ Then log out and in again. The settings are in the Extensions app or with `gnome
 
 ### Browsers
 
-Browsers do autoscroll better than any outside tool, because only they know what is under the pointer. Glide therefore lets them do it, and `--browsers` switches it on:
+Glide autoscrolls in browsers out of the box, in Smart mode: a middle click still opens a link in a new tab or closes a tab, holding and dragging scrolls. Canvas web apps such as Figma or Google Maps keep their own middle drag: a rule above the browser rules matches them by window title.
+
+If you would rather use the browser's own autoscroll, set the browser rule to App handles it and run `./install.sh --browsers`, which switches it on (it is off in Linux browsers by default):
 
 - Firefox: `general.autoScroll = true` in the `user.js` of each profile.
 - Chrome, Chromium, Brave: `--enable-blink-features=MiddleClickAutoscroll` in `~/.config/<browser>-flags.conf`.
 
-If you would rather have Glide's indicator in the browser too, set the browser rule to Smart or Classic. Canvas web apps such as Figma stay with the browser either way: a rule above the browser rules matches them by window title.
+Don't switch it on while Glide handles the browser, or both scroll at once.
 
 ## Settings
 

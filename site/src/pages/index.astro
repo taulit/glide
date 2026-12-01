@@ -30,7 +30,7 @@ const faq = [
   },
   {
     q: 'Does it work in Firefox and Chrome?',
-    a: 'Browsers know whether the pointer is over a link, a text field or a web app like Figma, so by default Glide lets them use their own autoscroll and the installer switches it on. You can also give browsers Glide’s indicator with one rule.',
+    a: 'Yes, out of the box. A middle click still opens a link in a new tab or closes a tab, holding and dragging scrolls. Canvas web apps like Figma or Google Maps keep their own middle drag. If you prefer the browser’s own autoscroll, one rule hands it back.',
   },
   {
     q: 'Which GNOME versions are supported?',
@@ -84,7 +84,8 @@ const jsonLd = [
 ];
 
 const rules = [
-  ['Browsers', 'Firefox, Chrome, Brave, Vivaldi, Edge', 'Their own autoscroll', 'They know links, text fields and web apps'],
+  ['Browsers', 'Firefox, Chrome, Brave, Vivaldi, Edge', 'Smart', 'A click still opens links and closes tabs'],
+  ['Canvas web apps', 'Figma, Excalidraw, Miro, Google Maps in a browser', 'The web app', 'Middle drag pans the canvas'],
   ['Design and canvas', 'Figma, GIMP, Inkscape, Krita, Penpot, draw.io', 'Off', 'Middle drag pans the canvas'],
   ['3D and CAD', 'Blender, FreeCAD, KiCad, slicers, Godot', 'Off', 'Middle drag orbits the view'],
   ['Code editors', 'VS Code, VSCodium, Cursor', 'Off', 'Middle drag makes a box selection'],
@@ -220,10 +221,10 @@ const rules = [
         <p>You need GNOME Shell 49, 50 or 51 on Wayland, Rust (cargo) and Node 24 or newer with pnpm.</p>
         <pre><code>git clone https://github.com/taulit/glide
 cd glide
-./install.sh --browsers</code></pre>
+./install.sh</code></pre>
         <p>
           The installer builds the <code>glided</code> daemon, runs it as a systemd user service, installs the extension and
-          switches on the browsers’ own autoscroll. It checks the permissions first; usually you have to join the
+          enables it. It checks the permissions first; usually you have to join the
           <code>input</code> group and allow <code>/dev/uinput</code>, then log out and in once. Details are in the{" "}
           <a href={`${repo}#install`}>README</a>.
         </p>

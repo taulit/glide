@@ -42,7 +42,7 @@ const OLD_CANVAS_TITLE = CANVAS_SITES;
 /** Matched case-insensitively against the window's app id, WM class and instance. */
 export const DEFAULT_RULES: readonly Rule[] = [
   {
-    // Before the browser rules, so it still holds when those are set to Smart or Classic.
+    // Before the browser rules, so canvas web apps keep their own middle drag.
     name: 'Canvas web apps in the browser',
     match:
       '^(firefox|firefox-esr|org\\.mozilla\\.firefox|librewolf|zen|floorp|waterfox|google-chrome(-beta|-unstable)?|com\\.google\\.chrome|chromium(-browser)?|org\\.chromium\\.chromium|brave-browser(-beta|-nightly)?|com\\.brave\\.browser|vivaldi(-stable)?|microsoft-edge(-stable|-beta|-dev)?|opera|thorium-browser|helium)$',
@@ -55,13 +55,13 @@ export const DEFAULT_RULES: readonly Rule[] = [
     name: 'Firefox and forks',
     match:
       '^(firefox|firefox-esr|firefox-developer-edition|org\\.mozilla\\.firefox|librewolf|io\\.gitlab\\.librewolf-community|zen|app\\.zen_browser\\.zen|floorp|waterfox|mullvadbrowser|tor-browser)$',
-    mode: 'native',
+    mode: 'smart',
   },
   {
     name: 'Chromium browsers',
     match:
       '^(google-chrome(-beta|-unstable)?|com\\.google\\.chrome|chromium(-browser)?|org\\.chromium\\.chromium|brave-browser(-beta|-nightly)?|com\\.brave\\.browser|vivaldi(-stable)?|com\\.vivaldi\\.vivaldi|microsoft-edge(-stable|-beta|-dev)?|com\\.microsoft\\.edge|opera|thorium-browser|helium)$',
-    mode: 'native',
+    mode: 'smart',
   },
   {
     name: 'LibreOffice',
